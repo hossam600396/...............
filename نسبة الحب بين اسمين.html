@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نسبة الحب بين اسمين</title>
+<meta name="claude:search" content="صفحة صغيرة بالعربي تكتب فيها اسمين في مربعين وتضغط زر فيمتلئ قلب تدريجيًا وتظهر نسبة حب عشوائية بينهما. لو ترك المستخدم أحد المربعين فارغًا تظهر رسالة فشل الترابط. تصميم بسيط بألوان وردية. تشبه اختبارات الحب والتوافق بين الأسماء.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  --bg:#fbf3ee; --card:#ffffff; --ink:#2b1a22; --muted:#7a6670;
+  --line:#e6cfd0; --accent:#b8325a; --accent-ink:#ffffff;
+  --ok:#1f7a4d; --fail:#b3261e; --res:#f6e4e6;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1217; --card:#27191f; --ink:#f7e9ee; --muted:#b79aa6;
+    --line:#4a2f3a; --accent:#e5668c; --accent-ink:#2b0f1a;
+    --ok:#6fd39f; --fail:#ff8a80; --res:#341f28; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1217; --card:#27191f; --ink:#f7e9ee; --muted:#b79aa6;
+  --line:#4a2f3a; --accent:#e5668c; --accent-ink:#2b0f1a;
+  --ok:#6fd39f; --fail:#ff8a80; --res:#341f28; color-scheme:dark;
+}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
+  font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;
+  display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+main{width:100%;max-width:520px;background:var(--card);border:2px solid var(--line);
+  border-radius:18px;padding:28px 22px}
+h1{margin:0 0 6px;font-size:1.7rem;font-weight:800}
+p.sub{margin:0 0 22px;color:var(--muted)}
+.names{display:flex;gap:12px;align-items:center}
+.names span{font-size:1.6rem;color:var(--accent);font-weight:800}
+input{flex:1;min-width:0;width:100%;box-sizing:border-box;font:inherit;font-size:1.15rem;
+  padding:14px 12px;text-align:center;color:var(--ink);background:var(--bg);
+  border:2px solid var(--line);border-radius:10px}
+input::placeholder{color:var(--muted)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{display:block;width:100%;margin-top:16px;font:inherit;font-weight:700;font-size:1.1rem;
+  padding:13px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button:active{transform:scale(.98)}
+#result{margin-top:20px;min-height:84px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:4px;background:var(--res);border:2px dashed var(--line);
+  border-radius:12px;padding:14px;text-align:center}
+#result .label{color:var(--muted);font-size:1rem}
+#result .value{font-size:2.6rem;font-weight:800;line-height:1.1;color:var(--ok)}
+#result.fail .value{font-size:1.8rem;color:var(--fail)}
+#result .who{color:var(--muted);font-size:.95rem}
+.heart{width:96px;height:86px;display:block}
+.heart .track{fill:var(--line)}
+.heart .fill{fill:var(--accent)}
+.heart .edge{fill:none;stroke:var(--accent);stroke-width:4;stroke-linejoin:round}
+#result.fail .heart,#result.fail .label{display:none}
+#result .value{color:var(--accent)}
+#result.fail .value{color:var(--fail)}
+</style>
+</head>
+<body>
+<main>
+  <h1>نسبة الحب</h1>
+  <p class="sub">اكتب اسمين واعرف نسبة الحب بينهم.</p>
+  <div class="names">
+    <input id="a" type="text" placeholder="ضع الاسم" autocomplete="off" aria-label="الاسم الأول">
+    <span aria-hidden="true">&amp;</span>
+    <input id="b" type="text" placeholder="ضع الاسم" autocomplete="off" aria-label="الاسم الثاني">
+  </div>
+  <button id="go" type="button">احسب نسبة الحب</button>
+  <div id="result" aria-live="polite">
+    <svg class="heart" viewBox="0 0 100 90" aria-hidden="true">
+      <defs><clipPath id="hc"><path d="M50 85 C10 55 0 30 18 14 C32 2 46 10 50 22 C54 10 68 2 82 14 C100 30 90 55 50 85 Z"/></clipPath></defs>
+      <path class="track" d="M50 85 C10 55 0 30 18 14 C32 2 46 10 50 22 C54 10 68 2 82 14 C100 30 90 55 50 85 Z"/>
+      <rect id="fill" class="fill" x="0" y="90" width="100" height="90" clip-path="url(#hc)"/>
+      <path class="edge" d="M50 85 C10 55 0 30 18 14 C32 2 46 10 50 22 C54 10 68 2 82 14 C100 30 90 55 50 85 Z"/>
+    </svg>
+    <span class="label">نسبة الحب</span>
+    <span class="value">؟</span>
+    <span class="who"></span>
+  </div>
+</main>
+<script>
+(function(){
+  var a=document.getElementById('a'), b=document.getElementById('b'),
+      go=document.getElementById('go'), res=document.getElementById('result'),
+      fillEl=document.getElementById('fill'),
+      valEl=res.querySelector('.value'), who=res.querySelector('.who'), raf=0;
+  function run(){
+    cancelAnimationFrame(raf);
+    var n1=a.value.trim(), n2=b.value.trim();
+    if(!n1||!n2){
+      res.className='fail';
+      fillEl.setAttribute('y',90);
+      valEl.textContent='فشل الترابط';
+      who.textContent='اكتب الاسم في المربعين الاتنين';
+      go.disabled=false;
+      return;
+    }
+    res.className='';
+    who.textContent=n1+' و '+n2;
+    var p=Math.floor(Math.random()*101), start=null,
+        dur=window.matchMedia('(prefers-reduced-motion: reduce)').matches?1:2600;
+    go.disabled=true;
+    fillEl.setAttribute('y',90);
+    valEl.textContent='0%';
+    function step(t){
+      if(start===null) start=t;
+      var k=Math.min((t-start)/dur,1), e=1-Math.pow(1-k,3);
+      fillEl.setAttribute('y',90-90*(p/100)*e);
+      valEl.textContent=Math.round(p*e)+'%';
+      if(k<1){ raf=requestAnimationFrame(step); } else { go.disabled=false; }
+    }
+    raf=requestAnimationFrame(step);
+  }
+  go.addEventListener('click',run);
+  [a,b].forEach(function(el){el.addEventListener('keydown',function(e){if(e.key==='Enter')run();});});
+})();
+</script>
+</body>
+</html>
